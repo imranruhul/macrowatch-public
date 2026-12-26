@@ -123,18 +123,59 @@ button.sm{min-height:30px;padding:2px 9px;font-size:13px}button.x{border:0;backg
 .v3msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#a9cbc6}
 .v3in ul{margin:6px 0;padding-left:18px}.v3in li{margin:3px 0}.v3in .sub{overflow-wrap:anywhere}
 @media(max-width:520px){.v3card{top:auto;bottom:70px;right:6px}.v3hud input[type=range]{width:44vw}}
+/* Dec 26: header scrolls away; slim fixed bar (phone: one Tabs button); theme + language; credit; 3D Studio stage without overlays */
+.top{position:static}
+.hdt{display:flex;gap:6px;flex:none}.hdt button{min-height:36px;min-width:42px;padding:3px 9px;font-size:14px;font-weight:600;line-height:1}
+#sbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:10px;padding:5px max(3vw,16px);background:var(--bg);border-bottom:2px solid var(--ink);box-shadow:0 2px 8px #0002;transform:translateY(-110%);visibility:hidden;transition:transform .18s,visibility .18s}
+#sbar.on{transform:none;visibility:visible}
+#sbar .sl{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);flex:none}#sbar .sl b{font:700 19px/1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em}
+#sbar .sh,#snav a{padding:6px 9px;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent;font-weight:500;font-size:14px;white-space:nowrap;flex:none}
+#sbar .sh.on,#snav a.on{border-color:var(--red)}
+#snav{display:flex;gap:2px;flex:1 1 auto;overflow-x:auto;scrollbar-width:thin}
+#sbar .hdt{margin-left:auto}#stog{display:none}
+.cred{max-width:1400px;margin:0 auto;padding:14px max(3vw,16px) 22px;border-top:1px solid var(--rule);color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between}
+@media(max-width:700px){
+ #sbar{left:auto;right:10px;top:10px;padding:0;border:0;background:none;box-shadow:none;transform:none;transition:visibility .18s}
+ #sbar .sl,#sbar .sh,#snav,#sbar .hdt{display:none}
+ #stog{display:block;min-height:44px;min-width:44px;border-radius:22px;border:0;padding:0 16px;background:var(--ink);color:var(--bg);font-weight:600;box-shadow:0 3px 12px #0005}
+ #sbar.open{left:10px;flex-direction:column;align-items:stretch;gap:2px;padding:8px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;box-shadow:0 8px 30px #0005;max-height:calc(100svh - 20px);overflow:auto}
+ #sbar.open #stog{align-self:flex-end}
+ #sbar.open .sh,#sbar.open #snav{display:flex}#sbar.open #snav{flex-direction:column;overflow:visible}
+ #sbar.open .sh,#sbar.open #snav a{padding:11px 10px;font-size:16px;border-bottom:1px solid var(--rule)}#sbar.open .sh.on,#sbar.open #snav a.on{border-left:4px solid var(--red);border-bottom-color:var(--rule)}
+ #sbar.open .hdt{display:flex;margin:8px 0 2px}
+}
+.v3st{display:flex;flex-direction:column;height:clamp(440px,calc(100svh - 110px),880px)}
+.v3vp{position:relative;flex:1 1 auto;min-height:200px;overflow:hidden}
+.v3big{position:static;max-width:none;border:0;border-bottom:1px solid #1f4f5c;border-radius:0;padding:7px 64px 7px 12px;background:#0a2a33;flex:none}
+.v3big .k{font-size:clamp(16px,1.9vw,20px)}.v3big .s{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.v3hud{position:static;flex:none;padding:7px 8px;gap:6px;background:#0a2a33;border-top:1px solid #1f4f5c;max-height:46%;overflow:auto}
+.v3hud .bar{height:auto;max-width:100%;padding:4px 8px;gap:6px}
+.v3hud span[role=group]{display:flex;flex-wrap:wrap;gap:6px}
+.v3fs{position:absolute;right:8px;top:8px;z-index:3;min-height:40px;min-width:40px;padding:0 10px;border-radius:8px;border:1px solid #1f4f5c;background:rgba(6,29,36,.88);color:#eafaf6;font-size:15px;font-weight:600;cursor:pointer}
+.v3card{top:56px}
+.v3st.fsx{position:fixed;inset:0;z-index:60;height:100vh;height:100dvh;border:0;border-radius:0}
+.v3st:fullscreen{height:100%;border:0;border-radius:0}
+@media(max-width:700px){
+ .v3st{height:calc(100svh - 64px);min-height:440px}
+ .v3hud{max-height:50%}.v3hud .bar{flex-wrap:nowrap;overflow-x:auto;width:100%}.v3hud span[role=group]{flex-wrap:nowrap}.v3hud button{min-height:40px;white-space:nowrap;flex:none}
+ .v3card{top:auto;bottom:8px;right:6px}
+}
 </style>
 </head>
 <body>
+<script>window.MW_PUBLIC=1;window.MW_DL={"mode": "code", "contact": "", "salt": "b81c6d830acc9e66", "hash": "34621cedd873eaa7ae53d013a22a2cc3decc58042507ec888b852417cce46eae"};window.mwGate=async function(){var g=window.MW_DL||{};if(g.mode==='open')return true;if(g.mode==='code'){if(sessionStorage.getItem('mwdl')===g.hash)return true;var c=prompt('Data downloads need an access code. Enter your code:');if(!c)return false;var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(g.salt+c));var h=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');if(h===g.hash){sessionStorage.setItem('mwdl',h);return true}alert('That code is not right.');return false}alert('Data downloads are available on request.'+(g.contact?' Please contact '+g.contact+'.':''));return false};</script>
+<script>try{const t=JSON.parse(localStorage.getItem('fdnav.theme'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;if(JSON.parse(localStorage.getItem('fdnav.lang'))==='bn')document.documentElement.lang='bn'}catch(e){}</script>
 <header class="top">
   <svg class="logo" viewBox="0 0 120 120" width="60" height="60" aria-hidden="true" focusable="false"><rect x="4" y="4" width="112" height="112" rx="26" fill="#E6FAF5" stroke="#C8EFE5" stroke-width="2"/><rect x="21" y="72" width="16" height="26" fill="#00B4D8"/><ellipse cx="29" cy="98" rx="8" ry="3.5" fill="#00B4D8"/><ellipse cx="29" cy="72" rx="8" ry="3.5" fill="#73D6EA"/><rect x="42" y="58" width="16" height="40" fill="#00C9A7"/><ellipse cx="50" cy="98" rx="8" ry="3.5" fill="#00C9A7"/><ellipse cx="50" cy="58" rx="8" ry="3.5" fill="#73E1CF"/><rect x="63" y="44" width="16" height="54" fill="#7BD800"/><ellipse cx="71" cy="98" rx="8" ry="3.5" fill="#7BD800"/><ellipse cx="71" cy="44" rx="8" ry="3.5" fill="#B6EA73"/><rect x="84" y="28" width="16" height="70" fill="#FFC400"/><ellipse cx="92" cy="98" rx="8" ry="3.5" fill="#FFC400"/><ellipse cx="92" cy="28" rx="8" ry="3.5" fill="#FFDF73"/></svg>
   <div class="brand"><span class="bt">MacroWatch</span><span class="bs">Financial and Macroeconomic Data</span><small id="snap">Finance Division consolidated database</small></div>
-  <form class="gs" id="gsf"><input id="gsq" type="search" placeholder="Search in English or Bangla: inflation, রিজার্ভ, tax…" aria-label="Search"><button class="pri">Search</button></form>
+  <form class="gs" id="gsf"><input id="gsq" type="search" placeholder="Search in English or Bangla: inflation, রিজার্ভ, tax…" aria-label="Search"><button class="pri" id="gsb">Search</button></form>
+  <div class="hdt"><button type="button" data-thm aria-label="Switch theme">☾</button><button type="button" data-lng lang="bn" aria-label="বাংলা">বাং</button></div>
   <nav id="nav" aria-label="Main"></nav>
 </header>
+<div id="sbar" aria-label="Quick menu"><button type="button" id="stog" aria-expanded="false">☰ Tabs</button><a class="sl" href="#overview"><svg viewBox="0 0 120 120" width="30" height="30" aria-hidden="true" focusable="false"><rect x="4" y="4" width="112" height="112" rx="26" fill="#E6FAF5" stroke="#C8EFE5" stroke-width="2"/><rect x="21" y="72" width="16" height="26" fill="#00B4D8"/><rect x="42" y="58" width="16" height="40" fill="#00C9A7"/><rect x="63" y="44" width="16" height="54" fill="#7BD800"/><rect x="84" y="28" width="16" height="70" fill="#FFC400"/></svg><b>MacroWatch</b></a><a class="sh" href="#overview">Home</a><nav id="snav" aria-label="Tabs"></nav><div class="hdt"><button type="button" data-thm aria-label="Switch theme">☾</button><button type="button" data-lng lang="bn" aria-label="বাংলা">বাং</button></div></div>
 <main id="app"><div class="load">Loading the database index…</div></main>
+<footer class="cred"><span id="credA">MacroWatch: Financial and Macroeconomic Data</span><span id="credB">Developed by Imran Ruhul · © 2026 Imran Ruhul</span></footer>
 <div class="toast" id="toast"></div>
-<script>window.MW_PUBLIC=1;window.MW_DL={"mode": "code", "contact": "", "salt": "b81c6d830acc9e66", "hash": "34621cedd873eaa7ae53d013a22a2cc3decc58042507ec888b852417cce46eae"};window.mwGate=async function(){var g=window.MW_DL||{};if(g.mode==='open')return true;if(g.mode==='code'){if(sessionStorage.getItem('mwdl')===g.hash)return true;var c=prompt('Data downloads need an access code. Enter your code:');if(!c)return false;var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(g.salt+c));var h=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');if(h===g.hash){sessionStorage.setItem('mwdl',h);return true}alert('That code is not right.');return false}alert('Data downloads are available on request.'+(g.contact?' Please contact '+g.contact+'.':''));return false};</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -167,7 +208,7 @@ const packCache=new Map();function pack(dir,n){const k=dir+n;if(!packCache.has(k
 async function rowsOf(ds){if(!rowsCache.has(ds))rowsCache.set(ds,Promise.all([].concat(M.rowPack[ds]).map(n=>pack('pk',n))).then(ps=>ps.flatMap(p=>p[ds]||[])));return rowsCache.get(ds)}
 
 /* ---------- views ---------- */
-function setNav(v){v=NAVOF[v]||v;for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.id!=='bk'&&a.getAttribute('href')==='#'+v)}
+function setNav(v){v=NAVOF[v]||v;for(const a of document.querySelectorAll('#nav a,#snav a,#sbar .sh'))a.classList.toggle('on',a.id!=='bk'&&a.getAttribute('href')==='#'+v)}
 function route(){let v=(location.hash||'#overview').slice(1)||'overview';const m=v.match(/^(ind|tp|tblm|tbl|ds|ser)-(.+)$/);
   if(m){const k=m[1],x=m[2];if(k==='ind'){st.pendingInd=x;v='ind'}else if(k==='tp'){st.tt=CO?CO.tSlug.get(x):x.replace(/-/g,'.');v='topics'}else if(k==='tbl'||k==='tblm'){st.pendingTbl={s:x,m:k==='tblm'};v='topics'}
    else{const id=DSL.get(k==='ser'?x.replace(/-S\d+$/,''):x);v='browse';if(id){if(st.ds!==id){st.dsq='';st.dspage=0}st.ds=id;st.pendingSeries=k==='ser'?x:null}}}
@@ -379,7 +420,7 @@ function exportBook(codes,name,extra){const wide=['A','Q','M'].map(f=>{const per
 const exportCSV=(codes,name)=>save(fname(name)+'.csv',csv([LONGH()].concat(longRows(codes,false))),'text/csv');
 /* ---------- data basket ---------- */
 let bask=ls.get('basket',[]);
-function setB(l){bask=l.filter((c,i)=>l.indexOf(c)===i);ls.set('basket',bask);const b=$('#bk');if(b)b.textContent=`Basket (${bask.length})`;for(const x of document.querySelectorAll('button[data-bk]')){const on=bask.includes(x.dataset.bk);x.setAttribute('aria-pressed',on);x.textContent=x.dataset.sh?(on?'✓':'+'):(on?'✓ In basket':'Add to basket')}}
+function setB(l){bask=l.filter((c,i)=>l.indexOf(c)===i);ls.set('basket',bask);const b=$('#bk');if(b)b.textContent=`${tx('Basket')} (${bask.length})`;for(const x of document.querySelectorAll('button[data-bk]')){const on=bask.includes(x.dataset.bk);x.setAttribute('aria-pressed',on);x.textContent=x.dataset.sh?(on?'✓':'+'):(on?'✓ In basket':'Add to basket')}}
 const bkBtn=(c,sh)=>{const on=bask.includes(c);return `<button data-bk="${esc(c)}"${sh?' data-sh="1" class="sm"':''} aria-pressed="${on}" title="Add to or remove from the data basket" aria-label="Data basket">${sh?(on?'✓':'+'):(on?'✓ In basket':'Add to basket')}</button>`};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-bk]');if(!b)return;e.preventDefault();e.stopPropagation();const c=b.dataset.bk,on=bask.includes(c);setB(on?bask.filter(x=>x!==c):bask.concat(c));toast(on?'Removed from basket':'Added to basket')},true);
 /* ---------- finding indicators ---------- */
@@ -558,7 +599,23 @@ V.overview=async()=>{const t=M.totals;$('#app').innerHTML=`<h1>Bangladesh’s ec
   $('#tcd').innerHTML=CO.topics.filter(x=>!x[3]).map(x=>{const l=CO.ind.filter(i=>inTopic(i[2],x[0]));return l.length?`<a class="tc" href="#tp-${slug(x[0])}"><b>${esc(x[1])}</b><span class="sub">${l.length} indicator${l.length>1?'s':''}</span><span class="sub">${uniq(l.map(i=>CO.tname[i[2]])).filter(n=>n!==x[1]).slice(0,4).map(esc).join(' · ')}</span></a>`:''}).join('');
   $('#hrl').innerHTML=`<table><tbody>${CO.rel.filter(r=>r.next&&['Weekly','Monthly','Quarterly'].includes(r.every)&&r.codes.some(c=>CO.byCode.has(c))).map(r=>`<tr><td>${esc(r.name)}</td><td style="white-space:nowrap">${esc(r.next)}${relDue(r)==='Due now'?' <span class="pill pend">Due now</span>':''}</td></tr>`).join('')}</tbody></table><p class="sub"><a href="#calendar">Release Calendar</a></p>`};
 const navOK=h=>PUB?(M.tabs||[]).includes(h):true;
-function buildNav(){$('#nav').innerHTML=TABS.filter(t=>PUB?navOK(t[0]):true).map((t,j,a)=>`${!PUB&&t[0]==='bva'?'<span class="ndiv" aria-hidden="true"></span>':''}<a href="#${t[0]}">${esc(t[1])}</a>`).join('')+(PUB&&M.tables?'<a href="#tables">Data tables</a>':'')+(navOK('explorer')?`<a href="#explorer" id="bk" class="bk">Basket (${bask.length})</a>`:'')}
+function buildNav(){$('#nav').innerHTML=TABS.filter(t=>PUB?navOK(t[0]):true).map((t,j,a)=>`${!PUB&&t[0]==='bva'?'<span class="ndiv" aria-hidden="true"></span>':''}<a href="#${t[0]}">${esc(tx(t[1]))}</a>`).join('')+(PUB&&M.tables?`<a href="#tables">${tx('Data tables')}</a>`:'')+(navOK('explorer')?`<a href="#explorer" id="bk" class="bk">${tx('Basket')} (${bask.length})</a>`:'');sbarNav()}
+/* Dec 26: language of the page frame (tabs, header, menu); figures and page text stay in English */
+const BN={'Home':'হোম','Topics':'বিষয়','Indicators':'সূচক','Data Explorer':'ডেটা এক্সপ্লোরার','Chart Studio':'চার্ট স্টুডিও','3D Studio':'থ্রিডি স্টুডিও','Release Calendar':'প্রকাশ পঞ্জিকা','Methodology':'পদ্ধতি','Budget vs Actual':'বাজেট বনাম প্রকৃত','Compare Sources':'উৎসের তুলনা','Source Tables':'উৎস সারণি','Data Quality':'ডেটার মান','Archive':'আর্কাইভ','Publish Manager':'প্রকাশ ব্যবস্থাপক','Data tables':'ডেটা সারণি','Basket':'ঝুড়ি','Search':'খুঁজুন','Tabs':'ট্যাব','Financial and Macroeconomic Data':'আর্থিক ও সামষ্টিক অর্থনৈতিক তথ্য','MacroWatch: Financial and Macroeconomic Data':'ম্যাক্রোওয়াচ: আর্থিক ও সামষ্টিক অর্থনৈতিক তথ্য','Developed by Imran Ruhul · © 2026 Imran Ruhul':'নির্মাতা: ইমরান রুহুল · © ২০২৬ ইমরান রুহুল'};
+const isBn=()=>document.documentElement.lang==='bn',tx=k=>isBn()&&BN[k]||k;
+function sbarNav(){const sn=$('#snav');if(!sn)return;const home=navOK('overview');$('#sbar .sh').hidden=!home;$('#sbar .sl').href=home?'#overview':'#'+((M&&M.tabs&&M.tabs[0])||'overview');$('#sbar .sh').textContent=tx('Home');
+  sn.innerHTML=TABS.filter(t=>t[0]!=='overview'&&(PUB?navOK(t[0]):true)).map(t=>`<a href="#${t[0]}">${esc(tx(t[1]))}</a>`).join('')+(PUB&&M.tables?`<a href="#tables">${tx('Data tables')}</a>`:'');if(st.view)setNav(st.view)}
+function frameText(){$('.brand .bs').textContent=tx('Financial and Macroeconomic Data');$('#gsb').textContent=tx('Search');$('#gsq').placeholder=isBn()?'বাংলা বা ইংরেজিতে খুঁজুন: মূল্যস্ফীতি, রিজার্ভ, inflation…':'Search in English or Bangla: inflation, রিজার্ভ, tax…';
+  $('#credA').textContent=tx('MacroWatch: Financial and Macroeconomic Data');$('#credB').textContent=tx('Developed by Imran Ruhul · © 2026 Imran Ruhul');$('#stog').textContent='☰ '+tx('Tabs');
+  for(const b of document.querySelectorAll('[data-lng]')){b.textContent=isBn()?'EN':'বাং';b.lang=isBn()?'en':'bn';b.setAttribute('aria-label',isBn()?'English':'বাংলা')}
+  const dk=(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
+  for(const b of document.querySelectorAll('[data-thm]')){b.textContent=dk?'☀':'☾';b.setAttribute('aria-label',dk?'Light theme':'Dark theme');b.title=b.getAttribute('aria-label')}}
+for(const b of document.querySelectorAll('[data-thm]'))b.onclick=()=>{const r=document.documentElement,dk=(r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';r.dataset.theme=dk?'light':'dark';ls.set('theme',r.dataset.theme);frameText()};
+for(const b of document.querySelectorAll('[data-lng]'))b.onclick=()=>{document.documentElement.lang=isBn()?'en':'bn';ls.set('lang',document.documentElement.lang);frameText();if(M)buildNav()};
+{const bar=$('#sbar'),hd=$('header.top'),tog=$('#stog'),shut=()=>{bar.classList.remove('open');tog.setAttribute('aria-expanded','false')};
+ const chk=()=>{const on=scrollY>Math.max(hd.offsetHeight-4,40);bar.classList.toggle('on',on);if(!on)shut()};addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);
+ tog.onclick=()=>{const o=bar.classList.toggle('open');tog.setAttribute('aria-expanded',o)};bar.addEventListener('click',e=>{if(e.target.closest('a'))shut()});addEventListener('hashchange',shut);
+ addEventListener('keydown',e=>{if(e.key==='Escape')shut()});frameText()}
 for(const v of ['sources','logs','artifacts','dbstats'])if(V[v]){const f=V[v];V[v]=()=>{f();qwrap(v)}}
 let L3T=null; /* shared three.js import for the 3D Studio views */
 /* ---------- 3D Studio views: picker and shared stage. View code comes from macrowatch-3d-options/views and macrowatch-deshyatra/views (built in by build.py). ---------- */
@@ -604,6 +661,14 @@ const V3M={};
 const v3ok=o=>(!o.dy||dyOK())&&(!o.ff||ffOK())&&(!o.ww||wwOK())&&o.codes.every(c=>CO.byCode.has(c));
 const v3pick=()=>{const p=st.v3||ls.get('v3pick','divisions'),ok=V3O.filter(v3ok);return ok.find(o=>o.id===p)?p:ok[0]?.id};
 function v3Bar(){return `<div class="v3pk" role="group" aria-label="Choose a 3D view">${V3O.filter(v3ok).map(o=>`<button data-v3="${o.id}" aria-pressed="${o.id===v3pick()}"><b>${esc(o.name)}</b><span>${esc(o.kind)} · ${esc(o.tag)}</span></button>`).join('')}</div>`}
+/* full screen: the browser's own where allowed, otherwise the stage fills the window (iPhone, or a frame that does not allow it) */
+const v3isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement)||!!$('#v3st.fsx');
+function v3FSPaint(){const b=$('#v3fs');if(!b)return;const o=v3isFS();b.textContent=o?'✕ Exit full screen':'⛶ Full screen';b.setAttribute('aria-pressed',o)}
+function v3FS(){const sg=$('#v3st'),b=$('#v3fs');if(!b)return;const css=x=>{sg.classList.toggle('fsx',x);v3FSPaint()};v3FSPaint();
+  b.onclick=async()=>{if(v3isFS()){if(sg.classList.contains('fsx'))return css(false);try{await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}return}
+   const rq=sg.requestFullscreen||sg.webkitRequestFullscreen;if(rq){try{await rq.call(sg)}catch(e){}}setTimeout(()=>{if(!v3isFS())css(true)},250)}}
+document.addEventListener('fullscreenchange',v3FSPaint);document.addEventListener('webkitfullscreenchange',v3FSPaint);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#v3st.fsx')){$('#v3st').classList.remove('fsx');v3FSPaint()}});
 function v3Wire(){for(const b of document.querySelectorAll('[data-v3]'))b.onclick=()=>{st.v3=b.dataset.v3;ls.set('v3pick',st.v3);V.landscape()}}
 /* the series the views read, from the core pack: actual values, headline source, annual or end-of-period */
 function v3Data(){const s=c=>{const m={},a=(CO.obsBy.get(c)||[]).filter(o=>o[7]&&o[4]==='OUT'&&(o[1]==='A'||o[1]==='S')&&typeof o[6]==='number').sort((x,y)=>x[3]<y[3]?-1:x[3]>y[3]?1:0);for(const o of a)if(!(o[2] in m))m[o[2]]=Math.round(o[6]*100)/100;return m},nm=c=>(CO.byCode.get(c)||[])[1]||c;
@@ -617,10 +682,10 @@ function v3Data(){const s=c=>{const m={},a=(CO.obsBy.get(c)||[]).filter(o=>o[7]&
    debt:O({tot:'FD.DB.PUB.TOTL.CN',dom:'FD.DB.PUB.DOMS.CN',ext:'FD.DB.PUB.EXTN.CN',gdp:'FD.DB.PUB.TOTL.GD.ZS',domg:'FD.DB.PUB.DOMS.GD.ZS',extg:'FD.DB.PUB.EXTN.GD.ZS',bank:'FD.DB.DOM.BANK.CN',tbil:'FD.DB.DOM.TBIL.CN',tbnd:'FD.DB.DOM.TBND.CN',sukk:'FD.DB.DOM.SUKK.CN',nbnk:'FD.DB.DOM.NBNK.CN',nsct:'FD.DB.DOM.NSCT.CN',gpfo:'FD.DB.DOM.GPFO.CN'})}}
 async function v3View(id){const o=V3O.find(x=>x.id===id);
   $('#app').innerHTML=`${v3Bar()}<div class="v3"><h1>${esc(o.name)}</h1><p class="lead">${esc(o.idea)}</p>
-  <div class="v3g"><section class="v3st" id="v3st" aria-label="3D scene"><canvas id="v3cv" aria-label="${esc(o.name)}, 3D scene. Drag to turn, pinch or scroll to zoom, tap an object for its figures."></canvas><div class="v3lab" id="v3lab"></div><div class="v3big" id="v3big" hidden></div><div class="v3card" id="v3card" hidden></div><div class="v3hud" id="v3hud"></div><div class="v3msg" id="v3msg">Loading the 3D view…</div></section>
+  <div class="v3g"><section class="v3st" id="v3st" aria-label="3D scene"><div class="v3big" id="v3big" hidden></div><div class="v3vp" id="v3vp"><canvas id="v3cv" aria-label="${esc(o.name)}, 3D scene. Drag to turn, pinch or scroll to zoom, tap an object for its figures."></canvas><div class="v3lab" id="v3lab"></div><div class="v3card" id="v3card" hidden></div><div class="v3msg" id="v3msg">Loading the 3D view…</div><button type="button" class="v3fs" id="v3fs">⛶ Full screen</button></div><div class="v3hud" id="v3hud"></div></section>
   <aside class="panel v3in"><b>${esc(o.kind)}</b><ul>${o.see.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p class="sub">Series: ${o.codes.length>12?`${o.codes.length} series, including `:''}${o.codes.slice(0,12).map(c=>CO.byCode.has(c)?`<a href="#ind-${slug(c)}">${esc(c)}</a>`:esc(c)).join(', ')}.</p><p class="sub">Actual values only, from each figure's headline source. Movement is animation; no in-between figure is shown.</p></aside></div></div>`;
-  v3Wire();
-  const cv=$('#v3cv'),stage=$('#v3st'),labEl=$('#v3lab'),hud=$('#v3hud'),msg=$('#v3msg'),card=$('#v3card'),big=$('#v3big'),fail=m=>{msg.hidden=false;msg.textContent=m};
+  v3Wire();v3FS();
+  const cv=$('#v3cv'),stage=$('#v3vp'),labEl=$('#v3lab'),hud=$('#v3hud'),msg=$('#v3msg'),card=$('#v3card'),big=$('#v3big'),fail=m=>{msg.hidden=false;msg.textContent=m};
   let T;try{L3T??=import('./three.module.min.js');T=await L3T}catch(e){L3T=null;return fail('The 3D library could not be loaded.')}
   if(!cv.isConnected)return;
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,PHONE=matchMedia('(pointer: coarse)').matches||innerWidth<700;
