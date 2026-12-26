@@ -1,15 +1,16 @@
 {
- "datasets": 103,
- "rows": 253772,
- "indicators": 187,
+ "datasets": 140,
+ "rows": 264987,
+ "indicators": 261,
  "of_indicators": 350,
- "observations": 4673,
+ "observations": 6537,
  "tabs": [
   "overview",
   "topics",
   "indicators",
   "explorer",
   "charts",
+  "landscape",
   "calendar",
   "methodology"
  ],
