@@ -1,0 +1,17 @@
+{
+ "datasets": 103,
+ "rows": 253772,
+ "indicators": 187,
+ "of_indicators": 350,
+ "observations": 4673,
+ "tabs": [
+  "overview",
+  "topics",
+  "indicators",
+  "explorer",
+  "charts",
+  "calendar",
+  "methodology"
+ ],
+ "downloads": "code"
+}
