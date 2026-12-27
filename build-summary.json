@@ -1,9 +1,9 @@
 {
- "datasets": 140,
- "rows": 264987,
- "indicators": 261,
+ "datasets": 432,
+ "rows": 886649,
+ "indicators": 263,
  "of_indicators": 350,
- "observations": 6537,
+ "observations": 6569,
  "tabs": [
   "overview",
   "topics",
@@ -11,6 +11,7 @@
   "explorer",
   "charts",
   "landscape",
+  "datamap",
   "calendar",
   "methodology"
  ],

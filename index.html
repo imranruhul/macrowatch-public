@@ -1729,7 +1729,7 @@ V.landscape=async()=>{$('#app').innerHTML='<div class="load">Loading 3D Studio�
 $('#gsf').onsubmit=e=>{e.preventDefault();st.fl={...FL0,q:$('#gsq').value.trim()};if(location.hash==='#indicators')V.indicators();else location.hash='indicators'};
 window.addEventListener('hashchange',()=>{if(location.hash===skipH){skipH='';return}skipH='';route()});
 (async()=>{try{
-  if(PUB){M=await getJSON('data/meta.json');buildNav();$('#snap').textContent=`Version ${M.version} · updated ${M.built}`;return route()}
+  if(PUB){[M,S]=await Promise.all([getJSON('data/meta.json'),getJSON('data/series.json')]);for(const d of M.datasets){DS.set(d.id,d);DSL.set(slug(d.id),d.id)}for(const r of S)SID.set(r[F.id],r);UNITS=[...new Set(S.map(r=>r[F.unit]))].sort();buildNav();$('#snap').textContent=`Version ${M.version} · updated ${M.built}`;return route()}
   [M,S]=await Promise.all([getJSON('data/meta.json'),getJSON('data/series.json')]);buildNav();
   for(const d of M.datasets){DS.set(d.id,d);DSL.set(slug(d.id),d.id)}for(const r of S)SID.set(r[F.id],r);
   UNITS=[...new Set(S.map(r=>r[F.unit]))].sort();
